@@ -1,0 +1,21 @@
+{
+  "name": "ai-stock-tracker",
+  "version": "1.0.0",
+  "description": "Interactive AI stock tracker with live price curves, category filters, comparison charts, and watchlists.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "stocks",
+    "tracker",
+    "finance",
+    "charts"
+  ],
+  "license": "MIT"
+}

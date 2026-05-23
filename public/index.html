@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Stock Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">AI</span>
+          <div>
+            <h1>AI Stock Tracker</h1>
+            <p>Live curves by AI stack role</p>
+          </div>
+        </div>
+
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="NVDA, memory, cloud..." autocomplete="off">
+        </label>
+
+        <div class="filters" id="categoryFilters"></div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Market view</p>
+            <h2 id="selectedName">NVIDIA</h2>
+          </div>
+          <div class="controls">
+            <select id="rangeSelect" aria-label="Chart range">
+              <option value="1mo">1M</option>
+              <option value="3mo">3M</option>
+              <option value="6mo" selected>6M</option>
+              <option value="1y">1Y</option>
+              <option value="5y">5Y</option>
+            </select>
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+        </header>
+
+        <section class="chart-panel">
+          <div class="quote-row">
+            <div>
+              <span class="label">Ticker</span>
+              <strong id="selectedTicker">NVDA</strong>
+            </div>
+            <div>
+              <span class="label">Category</span>
+              <strong id="selectedCategory">AI chip producer</strong>
+            </div>
+            <div>
+              <span class="label">Price</span>
+              <strong id="selectedPrice">Loading</strong>
+            </div>
+            <div>
+              <span class="label">Day</span>
+              <strong id="selectedChange">Loading</strong>
+            </div>
+            <div>
+              <span class="label">Source</span>
+              <strong id="dataSource">Loading</strong>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="mainChart" role="img" aria-label="Selected stock price curve"></svg>
+          </div>
+          <p id="selectedThesis" class="thesis"></p>
+        </section>
+
+        <section class="compare-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Compare</p>
+              <h3>Selected Curves</h3>
+            </div>
+            <div class="compare-actions">
+              <p id="compareHint">Click stock cards to change the main chart. Use checkboxes to compare up to 4 names.</p>
+              <button id="clearCompareButton" class="secondary-button" type="button">Clear all</button>
+            </div>
+          </div>
+          <div class="chart-wrap compare">
+            <svg id="compareChart" role="img" aria-label="Normalized comparison chart"></svg>
+          </div>
+        </section>
+
+        <section class="grid-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Universe</p>
+              <h3>Stocks</h3>
+            </div>
+            <span id="stockCount"></span>
+          </div>
+          <div id="stockGrid" class="stock-grid"></div>
+        </section>
+
+        <section class="bottom-grid">
+          <div>
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Speculative</p>
+                <h3>Small But Potential</h3>
+              </div>
+            </div>
+            <div id="smallList" class="watch-list"></div>
+          </div>
+          <div>
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Private</p>
+                <h3>Startup Watch</h3>
+              </div>
+            </div>
+            <div id="startupList" class="watch-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
